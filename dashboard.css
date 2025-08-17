@@ -1,0 +1,220 @@
+/* ------------------- Reset & Base ------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ------------------- Container ------------------- */
+.container {
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* ------------------- Header ------------------- */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+header p {
+  font-size: 1rem;
+  color: #ddd;
+}
+
+#addiction-info {
+  margin-top: 15px;
+  font-size: 0.95rem;
+}
+
+/* ------------------- Cards ------------------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card h2 {
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+/* ------------------- Progress Bar ------------------- */
+.progress-bar {
+  width: 100%;
+  height: 15px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: #00ff95;
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+/* ------------------- Buttons ------------------- */
+button {
+  padding: 8px 15px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #00ff95;
+  color: #000;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #00d07a;
+}
+
+button:disabled {
+  background: rgba(0, 255, 149, 0.5);
+  cursor: not-allowed;
+}
+
+/* ------------------- Footer ------------------- */
+footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 1rem;
+  color: #ddd;
+}
+
+/* ------------------- Modal ------------------- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  padding: 25px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  position: relative;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+}
+
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: none;
+}
+
+.close-btn {
+  background: #ff4c4c;
+  color: #fff;
+  margin-top: 15px;
+}
+
+.close-btn:hover {
+  background: #ff1c1c;
+}
+
+/* ------------------- Emergency Modal Buttons ------------------- */
+.emergency-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emergency-actions button {
+  background: #ffca00;
+}
+
+.emergency-actions button:hover {
+  background: #e6b800;
+}
+
+/* ------------------- Emergency Button ------------------- */
+#emergency-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  font-size: 1.2rem;
+  padding: 12px 18px;
+  border-radius: 50%;
+  border: none;
+  background: #ff4c4c;
+  color: white;
+  cursor: pointer;
+  z-index: 50;
+  transition: transform 0.3s ease;
+}
+
+#emergency-btn:hover {
+  transform: scale(1.1);
+}
+
+/* ------------------- Background Animation ------------------- */
+@keyframes bgGradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+body {
+  background: linear-gradient(270deg, #0f2027, #203a43, #2c5364, #1a1a1a);
+  background-size: 800% 800%;
+  animation: bgGradient 25s ease infinite;
+}

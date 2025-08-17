@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rewire | Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1 id="headerTitle">Welcome back, User 👋</h1>
+      <p>Stay strong. One day at a time.</p>
+      <div id="addiction-info"></div>
+    </header>
+
+    <!-- Main Cards -->
+    <main class="cards">
+      <!-- Streak Card -->
+      <div class="card streak">
+        <h2>🔥 Your Streak</h2>
+        <p>Current: <strong id="currentStreak">0 Days</strong></p>
+        <p>Longest: <strong id="longestStreak">0 Days</strong></p>
+        <div class="progress-bar">
+          <div class="progress" id="streakProgress" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <!-- Journal Card -->
+      <div class="card journal">
+        <h2>📔 Last Journal Entry</h2>
+        <p id="journalText">No journal entries yet.</p>
+        <button id="journal-btn">Open Journal</button>
+      </div>
+
+      <!-- Challenge Card -->
+      <div class="card challenge">
+        <h2>🎯 Today’s Challenge</h2>
+        <p id="challengeText">Loading...</p>
+        <button id="challenge-btn">Complete Challenge</button>
+      </div>
+
+      <!-- Progress Overview Card -->
+      <div class="card progress-overview" id="progress-overview">
+        <h2>📊 Progress Overview</h2>
+        <p>Current Streak: <strong>0 Days</strong></p>
+        <p>Longest Streak: <strong>0 Days</strong></p>
+        <p>Challenges Completed: <strong>0</strong></p>
+        <p>Journal Entries: <strong>0</strong></p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p id="dailyQuote">"Discipline is choosing between what you want now and what you want most."</p>
+    </footer>
+  </div>
+
+  <!-- Emergency Help Button -->
+  <button id="emergency-btn" title="Emergency Boost">🚨 Emergency Boost</button>
+
+  <!-- Emergency Modal -->
+  <div id="emergency-modal" class="modal hidden">
+    <div class="modal-content emergency-content">
+      <h2>Take a deep breath, you're stronger than this.</h2>
+      <div class="emergency-actions">
+        <button id="call-friend-btn">Call Friend/Mentor</button>
+        <button id="open-motivation-btn">Open Motivation Board</button>
+        <button id="start-meditation-btn">Start Quick Meditation</button>
+        <button id="lock-distraction-btn" disabled title="Coming Soon">Lock Distraction Apps</button>
+      </div>
+      <button id="close-emergency-btn" class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- Addiction Modal -->
+  <div class="modal" id="addiction-modal">
+    <div class="modal-content">
+      <h2>Select Your Addiction</h2>
+      <select id="addiction-select">
+        <option value="Porn">Porn Addiction</option>
+        <option value="Alcohol">Alcohol Addiction</option>
+        <option value="Smoking">Smoking Addiction</option>
+        <option value="Gaming">Gaming Addiction</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="text" id="custom-addiction" placeholder="Enter custom addiction" style="display:none; margin-top:10px;">
+      <button id="save-addiction">Save</button>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+/* Reset + Fonts */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #1f1c2c, #928DAB);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 48px;
+  color: #ff4d4d;
+  animation: slideIn 1s ease forwards;
+}
+
+.tagline {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 10px;
+  animation: fadeIn 2s ease-in;
+}
+
+.content {
+  display: flex;
+  gap: 40px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.login-box {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 400px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  animation: fadeInUp 1.2s ease;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+  color: #fff;
+}
+
+.login-box label {
+  display: block;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #333;
+  color: #fff;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0;
+  font-size: 13px;
+}
+
+.form-options a {
+  color: #ff4d4d;
+  text-decoration: none;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: linear-gradient(to right, #ff4d4d, #1f1c2c);
+  border: none;
+  border-radius: 25px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.login-box button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #ff4d4d;
+}
+
+.signup-text {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+.signup-text a {
+  color: #ff4d4d;
+  text-decoration: none;
+}
+
+.quote-box {
+  max-width: 500px;
+  font-style: italic;
+  font-size: 20px;
+  color: #eee;
+  align-self: center;
+  animation: fadeInRight 1.5s ease;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeInRight {
+  from { transform: translateX(50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .quote-box {
+    text-align: center;
+    margin-top: 20px;
+  }
+}
+/* Success & Error Messages */
+#login-message {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.3s ease;
+}
+
+#login-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#login-message.success {
+  color: #4caf50;
+  text-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
+}
+
+#login-message.error {
+  color: #ff4d4d;
+  text-shadow: 0 0 10px rgba(255, 77, 77, 0.7);
+}
+
+/* Input Focus Effect */
+.login-box input:focus {
+  border: 1px solid #ff4d4d;
+  box-shadow: 0 0 8px rgba(255, 77, 77, 0.6);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Floating Label Effect */
+.login-box .form-group {
+  position: relative;
+  margin-top: 20px;
+}
+
+.login-box .form-group input {
+  padding: 12px;
+}
+
+.login-box .form-group label {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  color: #aaa;
+  font-size: 14px;
+  pointer-events: none;
+  transition: 0.3s ease all;
+}
+
+.login-box .form-group input:focus + label,
+.login-box .form-group input:not(:placeholder-shown) + label {
+  top: -8px;
+  left: 5px;
+  font-size: 12px;
+  color: #ff4d4d;
+}
+
+/* Button Ripple Animation */
+.login-box button {
+  position: relative;
+  overflow: hidden;
+}
+
+.login-box button::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.login-box button:active::after {
+  width: 200%;
+  height: 500%;
+}
+
